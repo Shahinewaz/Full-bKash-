@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment APK</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* রিসেট */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0B132B 20%, #3C096C 80%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #fff;
+      padding: 30px 15px;
+    }
+
+    /* Main Container */
+    .main-container {
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Banner */
+    .banner {
+      width: 100%;
+      background: linear-gradient(135deg, #3C096C, #0B132B);
+      padding: 25px 30px;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 2px solid #FFD700;
+      box-shadow: 0 0 15px rgba(0, 255, 135, 0.3);
+    }
+
+    .banner-logo {
+      width: 60px;
+      height: 60px;
+      margin-left: 5px;
+      border-radius: 0;
+      object-fit: contain;
+      border: 3px solid red;
+    }
+
+    .banner-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFD700;
+      flex: 1;
+      text-align: center;
+      margin-left: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .banner-title i {
+      font-size: 26px;
+      color:#ffff;
+    }
+
+    /* Content Card */
+    .content-card {
+      background: #2A2A2A;
+      border: 2px solid #fff;
+      border-radius: 0;
+      width: 100%;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 0 15px rgba(0, 255, 135, 0.3);
+      margin: 20px 0;
+    }
+
+    /* Payment Options */
+    .payment-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .payment-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 0;
+      object-fit: contain;
+      border: 3px solid #00FF87;
+      animation: floatDepth 4s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes floatDepth {
+      0%, 100% { transform: translateZ(0) scale(1); z-index: 1; }
+      50% { transform: translateZ(20px) scale(1.15); z-index: 2; }
+    }
+
+    .payment-btn {
+      width: 180px;
+      padding: 12px;
+      background: linear-gradient(135deg, #3C096C, #00FF87);
+      color: #FFD700;
+      border: none;
+      border-radius: 0;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      margin-top: 20px;
+      transition: background 0.3s ease;
+    }
+
+    .payment-btn:hover {
+      background: linear-gradient(135deg, #00FF87, #3C096C);
+    }
+
+    .payment-btn img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    /* Visitor Counter */
+    .visitor-counter {
+      width: 100%;
+      max-width: 450px;
+      background: linear-gradient(135deg, #2A2A2A, #1A1A1A);
+      border: 2px solid #FFD700;
+      border-radius: 0;
+      padding: 20px;
+      text-align: center;
+      margin: 20px 0;
+      box-shadow: 0 0 20px rgba(0, 255, 135, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visitor-counter::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(0, 255, 135, 0.2), transparent);
+      z-index: 0;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .visitor-counter h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #00FF87;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(0, 255, 135, 0.8);
+      z-index: 1;
+      position: relative;
+    }
+
+    .visitor-counter p {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      color: #FFD700;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+      z-index: 1;
+      position: relative;
+    }
+
+    .visitor-counter span {
+      font-size: 28px;
+      font-weight: 700;
+      color: #00FF87;
+      animation: countGlow 2s ease-in-out infinite;
+    }
+
+    /* History Box */
+    .history-box {
+      width: 100%;
+      max-width: 450px;
+      background: linear-gradient(135deg, #2A2A2A, #1A1A1A);
+      border: 2px solid #FFD700;
+      border-radius: 0;
+      padding: 20px;
+      text-align: center;
+      margin: 20px 0;
+      box-shadow: 0 0 20px rgba(0, 255, 135, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .history-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(0, 255, 135, 0.2), transparent);
+      z-index: 0;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .history-box h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #00FF87;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(0, 255, 135, 0.8);
+      z-index: 1;
+      position: relative;
+    }
+
+    .history-box p {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      color: #FFD700;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+      z-index: 1;
+      position: relative;
+    }
+
+    .history-box span {
+      font-size: 28px;
+      font-weight: 700;
+      color: #00FF87;
+      animation: countGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.3; }
+      50% { opacity: 0.6; }
+      100% { opacity: 0.3; }
+    }
+
+    @keyframes countGlow {
+      0% { text-shadow: 0 0 5px rgba(0, 255, 135, 0.8); }
+      50% { text-shadow: 0 0 15px rgba(0, 255, 135, 1); }
+      100% { text-shadow: 0 0 5px rgba(0, 255, 135, 0.8); }
+    }
+
+    /* Footer */
+    .footer {
+      width: 100%;
+      max-width: 450px;
+      background: linear-gradient(135deg, #2A2A2A, #1A1A1A);
+      border: 2px solid #FFD700;
+      border-radius: 0;
+      padding: 20px;
+      text-align: center;
+      margin-top: 20px;
+      box-shadow: 0 0 15px rgba(0, 255, 135, 0.3);
+    }
+
+    .footer p {
+      font-size: 16px;
+      color: #FFD700;
+      margin-bottom: 10px;
+    }
+
+    .footer h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #00FF87;
+      margin-bottom: 10px;
+    }
+
+    .footer a {
+      color: #00FF87;
+      text-decoration: none;
+      font-size: 16px;
+      margin: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.3s ease;
+    }
+
+    .footer a:hover {
+      color: #FFD700;
+    }
+
+    .footer a i {
+      font-size: 18px;
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      color: red;
+      text-align: center;
+      margin: 15px 0;
+      font-weight: 700;
+      font-size: 16px;
+      background: #2A2A2A;
+      padding: 10px 20px;
+      border-radius: 0;
+      border: 2px solid red;
+      box-shadow: 0 0 15px rgba(0, 255, 135, 0.3);
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .banner { padding: 15px 20px; }
+      .banner-title { font-size: 24px; }
+      .banner-title i { font-size: 22px; }
+      .banner-logo { width: 50px; height: 50px; }
+      .content-card { padding: 30px 20px; }
+      .payment-logo { width: 100px; height: 100px; }
+      .payment-btn { width: 160px; font-size: 16px; }
+      .payment-btn img { width: 18px; height: 18px; }
+      .visitor-counter h3, .history-box h3 { font-size: 20px; }
+      .visitor-counter p, .history-box p { font-size: 16px; }
+      .visitor-counter span, .history-box span { font-size: 24px; }
+      .footer h3 { font-size: 18px; }
+      .footer p, .footer a { font-size: 14px; }
+      .disclaimer { font-size: 14px; padding: 8px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Disclaimer -->
+  <div class="disclaimer">সতর্কতা: এটি শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে। প্রতারণার জন্য ব্যবহার করবেন না।</div>
+
+  <div class="main-container">
+    <!-- Banner -->
+    <div class="banner">
+      <img src="https://i.ibb.co.com/tPXR1TRM/images-3.png" alt="Logo" class="banner-logo" />
+      <div class="banner-title">
+        Payment APK
+        <i class="fas fa-crown"></i>
+      </div>
+    </div>
+
+    <!-- Content Card -->
+    <div class="content-card">
+      <div class="payment-option">
+        <img src="https://i.ibb.co.com/tPXR1TRM/images-3.png" alt="bKash Logo" class="payment-logo" />
+        <a href="https://new-bkas-c7td.vercel.app/" target="_blank" class="payment-btn">
+          <img src="https://i.ibb.co.com/CKryP6Vn/images-modified.png" alt="bKash Icon" />
+          bKash
+        </a>
+      </div>
+      <div class="payment-option">
+        <img src="https://i.ibb.co.com/LDrD1PNT/images-1.png" alt="Nagad Logo" class="payment-logo" />
+        <a href="https://nagad.example.com/" target="_blank" class="payment-btn">
+          <img src="https://i.ibb.co.com/rfxC7r5y/images-1-removebg-preview.png" alt="Nagad Icon" />
+          Nagad
+        </a>
+      </div>
+    </div>
+
+    <!-- Visitor Counter -->
+    <div class="visitor-counter">
+      <h3>ভিজিটর কাউন্টার</h3>
+      <p>মোট ভিজিটর: <span id="visitor-count">0</span></p>
+    </div>
+
+    <!-- History Box -->
+    <div class="history-box">
+      <h3>ইউজার হিস্ট্রি</h3>
+      <p>মোট ইউজার: <span id="user-count">0</span></p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Developed by Shahi</p>
+      <h3>Contact Us</h3>
+      <a href="https://t.me/shahi_vai" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
+      <a href="https://www.facebook.com/profile.php?id=100072062994724" target="_blank"><i class="fab fa-facebook"></i> Facebook </a>
+
+    </div>
+  </div>
+
+  <!-- JavaScript for Visitor Counter -->
+  <script>
+    // Visitor Counter with initial fake count
+    let visitorCount = parseInt(localStorage.getItem('visitorCount')) || 3000;
+    visitorCount++;
+    localStorage.setItem('visitorCount', visitorCount);
+    document.getElementById('visitor-count').textContent = visitorCount;
+
+    // User History with initial fake count
+    let userCount = parseInt(localStorage.getItem('userCount')) || 3000;
+    document.getElementById('user-count').textContent = userCount;
+
+    // Increment user count on button click
+    document.querySelectorAll('.payment-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        userCount++;
+        localStorage.setItem('userCount', userCount);
+        document.getElementById('user-count').textContent = userCount;
+      });
+    });
+  </script>
+</body>
+</html>
